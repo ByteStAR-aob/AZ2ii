@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ2ii ☔</title>
+    <style>
+        :root { --purple: #a020f0; --bg: #050508; }
+        body { background: var(--bg); color: #fff; font-family: 'Courier New', monospace; margin: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        /* Purple Rain Animation */
+        .rain { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .drop { position: absolute; width: 1px; height: 80px; background: linear-gradient(transparent, var(--purple)); opacity: 0.3; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+
+        .nav { position: fixed; top: 20px; display: flex; gap: 15px; z-index: 100; }
+        .nav a { color: #444; text-decoration: none; font-size: 11px; border: 1px solid #222; padding: 6px 15px; border-radius: 20px; background: rgba(0,0,0,0.8); }
+        .nav a.active { border-color: var(--purple); color: var(--purple); }
+
+        .content { 
+            position: relative; z-index: 10; text-align: center; 
+            background: rgba(10, 10, 15, 0.8); padding: 40px; 
+            border-radius: 20px; border: 1px solid rgba(160, 32, 240, 0.2);
+            box-shadow: 0 0 50px rgba(160, 32, 240, 0.1);
+        }
+
+        h1 { font-size: 4rem; margin: 0; filter: drop-shadow(0 0 15px var(--purple)); }
+        .subtitle { color: var(--purple); letter-spacing: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="index.html">Ai-TONE</a>
+        <a href="cloudhopper.html">Cloud🌤️Hopper</a>
+        <a href="#" class="active">AZ2ii</a>
+    </div>
+
+    <div class="rain" id="rainContainer"></div>
+
+    <div class="content">
+        <h1>AZ2ii ☔</h1>
+        <div class="subtitle">PURPLE RAIN PROTOCOL</div>
+        <p style="opacity: 0.5; margin-top: 20px;">Finding clarity in the storm.</p>
+    </div>
+
+    <script>
+        const container = document.getElementById('rainContainer');
+        for (let i = 0; i < 100; i++) {
+            const drop = document.createElement('div');
+            drop.className = 'drop';
+            drop.style.left = Math.random() * 100 + 'vw';
+            drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(drop);
+        }
+    </script>
+</body>
+</html>
